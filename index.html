@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2f8f6f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="练练记" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="description" content="记录练背、练臀和拉伸的健身日记。" />
+    <title>练练记</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon-180.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar" aria-label="健身记录概览">
+        <div>
+          <p class="eyebrow">Workout Log</p>
+          <h1>练练记</h1>
+        </div>
+        <div class="week-strip" id="weekStrip" aria-label="本周训练"></div>
+      </section>
+
+      <section class="stats-grid" aria-label="训练统计">
+        <article class="stat-panel">
+          <span>总次数</span>
+          <strong id="totalCount">0</strong>
+        </article>
+        <article class="stat-panel">
+          <span>本周</span>
+          <strong id="weekCount">0</strong>
+        </article>
+        <article class="stat-panel">
+          <span>连续</span>
+          <strong><span id="streakCount">0</span> 天</strong>
+        </article>
+      </section>
+
+      <section class="entry-layout">
+        <form class="entry-form" id="entryForm">
+          <div class="form-head">
+            <div>
+              <p class="eyebrow">New Session</p>
+              <h2>今天练什么？</h2>
+            </div>
+            <button class="icon-button ghost" type="button" id="exportButton" title="导出记录" aria-label="导出记录">
+              <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+
+          <label class="field">
+            <span>日期</span>
+            <input id="dateInput" name="date" type="date" required />
+          </label>
+
+          <fieldset class="type-picker">
+            <legend>训练类型</legend>
+            <label>
+              <input type="radio" name="type" value="练背" checked />
+              <span class="type-chip back"><b>练背</b><small>背部力量</small></span>
+            </label>
+            <label>
+              <input type="radio" name="type" value="练臀" />
+              <span class="type-chip glutes"><b>练臀</b><small>臀腿塑形</small></span>
+            </label>
+            <label>
+              <input type="radio" name="type" value="拉伸" />
+              <span class="type-chip stretch"><b>拉伸</b><small>恢复放松</small></span>
+            </label>
+          </fieldset>
+
+          <div class="split-fields">
+            <label class="field">
+              <span>时长</span>
+              <div class="input-suffix">
+                <input id="durationInput" name="duration" type="number" min="1" max="300" value="45" required />
+                <em>分钟</em>
+              </div>
+            </label>
+            <label class="field">
+              <span>感觉</span>
+              <select id="moodInput" name="mood">
+                <option value="轻松">轻松</option>
+                <option value="刚好" selected>刚好</option>
+                <option value="有挑战">有挑战</option>
+                <option value="累但爽">累但爽</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>内容</span>
+            <textarea id="notesInput" name="notes" rows="5" placeholder="比如：高位下拉 4 组、划船 3 组、最后拉伸 10 分钟"></textarea>
+          </label>
+
+          <div class="preset-row" aria-label="快速填入内容">
+            <button type="button" data-preset="高位下拉 4 组；坐姿划船 4 组；直臂下压 3 组">背部模板</button>
+            <button type="button" data-preset="臀推 4 组；罗马尼亚硬拉 3 组；髋外展 3 组">臀部模板</button>
+            <button type="button" data-preset="肩颈放松 5 分钟；髋屈肌拉伸 5 分钟；腿后侧拉伸 5 分钟">拉伸模板</button>
+          </div>
+
+          <button class="primary-button" type="submit">保存这次训练</button>
+        </form>
+
+        <section class="history-panel" aria-label="训练记录">
+          <div class="history-head">
+            <div>
+              <p class="eyebrow">History</p>
+              <h2>最近记录</h2>
+            </div>
+            <select id="filterInput" aria-label="筛选训练类型">
+              <option value="全部">全部</option>
+              <option value="练背">练背</option>
+              <option value="练臀">练臀</option>
+              <option value="拉伸">拉伸</option>
+            </select>
+          </div>
+
+          <div class="type-summary" id="typeSummary" aria-label="分类统计"></div>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-mark" aria-hidden="true"></div>
+            <p>还没有记录。先保存今天这一练，第一笔就落下来了。</p>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </section>
+      </section>
+    </main>
+
+    <template id="recordTemplate">
+      <article class="record-item">
+        <div class="record-top">
+          <span class="record-type"></span>
+          <time></time>
+        </div>
+        <p class="record-notes"></p>
+        <div class="record-meta">
+          <span class="duration"></span>
+          <span class="mood"></span>
+          <button class="delete-button" type="button">删除</button>
+        </div>
+      </article>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

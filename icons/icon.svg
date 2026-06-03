@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="练练记">
+  <rect width="512" height="512" rx="108" fill="#f7f8f4"/>
+  <circle cx="134" cy="146" r="52" fill="#2f8f6f"/>
+  <circle cx="378" cy="366" r="52" fill="#c95f6f"/>
+  <path d="M136 318c44-98 104-152 180-162" fill="none" stroke="#18201d" stroke-width="44" stroke-linecap="round"/>
+  <path d="M122 292h268" fill="none" stroke="#b58125" stroke-width="36" stroke-linecap="round"/>
+  <path d="M92 248v88M420 248v88" fill="none" stroke="#5177aa" stroke-width="42" stroke-linecap="round"/>
+  <path d="M164 402h184" fill="none" stroke="#2f8f6f" stroke-width="28" stroke-linecap="round"/>
+</svg>
